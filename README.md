@@ -46,17 +46,26 @@ The framework contains four main stages:
 
 ## Backtest Snapshot
 
-The following figures are sanitized research outputs. They show rolling cumulative performance, benchmark comparison, hedged/unhedged PnL, and daily IC diagnostics. Exact data sources, universe construction, and execution assumptions are intentionally omitted.
+The following figures are sanitized research outputs comparing the model before and after optimization. They show rolling cumulative performance, benchmark comparison, hedged/unhedged PnL, and daily IC diagnostics. Exact data sources, universe construction, and execution assumptions are intentionally omitted.
 
-![Backtest result A](assets/backtest-result-a.png)
+### Optimized Version
 
-![Backtest result B](assets/backtest-result-b.png)
+The optimized version improves the stability of the signal, with stronger ICIR, lower hedged drawdown, and smoother risk-adjusted performance in the displayed rolling backtest.
+
+![Optimized backtest result](assets/backtest-optimized.png)
+
+### Before Optimization
+
+This baseline run is included for comparison. It shows the earlier model behavior before the training-stability and risk-control improvements were added.
+
+![Backtest result before optimization](assets/backtest-before-optimization.png)
 
 ## Results Summary
 
 Across the displayed rolling experiments:
 
 - The model produced positive out-of-sample IC on average.
+- Compared with the pre-optimization baseline, the optimized run shows improved ICIR and lower hedged maximum drawdown in the displayed experiment.
 - Hedged performance showed lower drawdown and volatility than raw unhedged performance.
 - The framework supported controlled portfolio turnover and a stable average holding count around 500 names.
 - Risk-aware and meta-weighting components were used to reduce sensitivity to market regime changes.
@@ -71,8 +80,8 @@ These results should be interpreted as research/backtest evidence rather than li
 ├── assets/
 │   ├── ramnet-architecture-v9.png
 │   ├── train-loss-meta-loss.png
-│   ├── backtest-result-a.png
-│   └── backtest-result-b.png
+│   ├── backtest-optimized.png
+│   └── backtest-before-optimization.png
 └── docs/
     ├── methodology.md
     ├── confidentiality.md
